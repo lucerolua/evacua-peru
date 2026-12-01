@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EvacuaPerú | Plataforma de Prevención y Evacuación ante Emergencias</title>
+  <link rel="icon" type="image/png" href="../assets/images/logo12.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a href="#inicio" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- =========================================================
+       1. BARRA DE NAVEGACIÓN STICKY CON MENÚ DESPLEGABLE
+       ========================================================= -->
+  <header class="navbar" role="banner">
+    <div class="nav-container">
+      
+        
+      <a href="#inicio" class="brand-logo" aria-label="EvacuaPerú Inicio">
+        <!-- Escudo Institucional EvacuaPerú -->
+        <img src="../assets/images/mi-logo.png" alt="Logo EvacuaPerú" style="height: 44px; width: auto;" />
+      </a>
+      
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-label="Abrir menú de navegación">
+        ☰ Menú
+      </button>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#inicio" class="active">Inicio</a></li>
+          <li class="dropdown-parent" id="funcionesDropdown">
+            <button type="button" class="dropdown-trigger" id="dropdownTrigger" aria-expanded="false">
+              Funciones <span aria-hidden="true">▾</span>
+            </button>
+            <ul class="dropdown-menu" role="menu">
+              <li>
+                <a href="#demo" data-demo-tab="tab-mapa">
+                  <span>🗺️</span>
+                  <span>
+                    <span class="dropdown-item-title">Mapa y Zonas Seguras</span>
+                    <span class="dropdown-item-sub">Geolocalización y puntos de reunión (HU-08 a HU-16)</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="#demo" data-demo-tab="tab-mapa" data-start-nav="true">
+                  <span>🧭</span>
+                  <span>
+                    <span class="dropdown-item-title">Rutas y Guía Paso a Paso</span>
+                    <span class="dropdown-item-sub">Flechas grandes, recálculo y voz (HU-17 a HU-31)</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="#demo" data-demo-tab="tab-preparacion">
+                  <span>🎒</span>
+                  <span>
+                    <span class="dropdown-item-title">Preparación y Simulacros</span>
+                    <span class="dropdown-item-sub">Sismos, tsunamis, mochila y práctica (HU-01 a HU-07)</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="#demo" data-demo-tab="tab-alertas">
+                  <span>🚨</span>
+                  <span>
+                    <span class="dropdown-item-title">Alertas Oficiales INDECI / IGP</span>
+                    <span class="dropdown-item-sub">Niveles de peligro y modo emergencia (HU-32 a HU-37)</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="#demo" data-demo-tab="tab-reportes">
+                  <span>🚧</span>
+                  <span>
+                    <span class="dropdown-item-title">Riesgos y Reportes Comunitarios</span>
+                    <span class="dropdown-item-sub">Vías bloqueadas e inundaciones (HU-38 a HU-44)</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="#demo" data-demo-tab="tab-offline">
+                  <span>📶</span>
+                  <span>
+                    <span class="dropdown-item-title">Modo Sin Conexión (Offline)</span>
+                    <span class="dropdown-item-sub">Descarga previa de mapas y rutas (HU-45 a HU-48)</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#equipo">El equipo</a></li>
+          <li><a href="#demo">Probar demo</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-a11y" id="btnContrast" title="Activar alto contraste (HU-50)">
+           Accesibilidad
+        </button>
+        <button type="button" class="btn-pill-outline" id="btnOpenLogin">
+          Iniciar sesión
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M5 20c1.5-4 12.5-4 14 0"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. HERO SECTION (PORTADA INICIAL + 2 BOTONES SOLICITADOS)
+         ========================================================= -->
+    <section id="inicio" class="hero-section">
+      <div class="hero-container">
+        <div>
+          <div class="hero-badge">
+            <span>🛡️</span> Prevención sísmica y rutas seguras en Lima y Callao
+          </div>
+          <h1 class="hero-title">
+            Prepárate y actúa ante <span class="highlight-red">emergencias</span>
+          </h1>
+          <p class="hero-subtitle">
+            Encuentra recomendaciones, planes de acción y zonas seguras ante sismos, tsunamis e inundaciones con guía peatonal en tiempo real y modo sin conexión.
+          </p>
+
+          <!-- Botones solicitados en la primera parte -->
+          <div class="hero-cta-group">
+            <a href="#funciones" class="btn-primary-hero">
+              Conoce Evacua Perú
+            </a>
+            <a href="#demo" class="btn-secondary-hero">
+              Explorar demo →
+            </a>
+          </div>
+
+          <!-- Tarjeta de cuenta / lugares guardados fiel a tu diseño Figma -->
+          <div class="hero-account-card">
+            <div class="hero-account-left">
+              <div class="shield-icon-box" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#061E45" stroke-width="2.2">
+                  <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                  <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <div class="hero-account-title">Accede a tu cuenta</div>
+                <div class="hero-account-desc">Guarda tus lugares, recibe alertas y más</div>
+              </div>
+            </div>
+            <button type="button" class="btn-navy-pill" id="btnHeroLogin">
+              Iniciar sesión <span>›</span>
+            </button>
+          </div>
+
+          <div class="hero-signup-row">
+            <div class="hero-signup-divider">o</div>
+            <span>¿No tienes una cuenta?</span>
+            <button type="button" class="link-bold-navy" id="btnHeroRegister">Crear cuenta ›</button>
+          </div>
+        </div>
+
+        <!-- Ilustración Vectorial Perú + Onda Sísmica + Arquitectura Lima -->
+        <div class="hero-art" aria-label="Ilustración de mapa del Perú, monitoreo sísmico y ciudad de Lima">
+          <img src="../assets/images/portada.png" alt="Ilustración de prevención sísmica en Lima y Callao" style="width: 100%; height: auto;" />
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. SECCIÓN FUNCIONES (CUADRADOS CON ENLACE DIRECTO)
+         ========================================================= -->
+    <section id="funciones" class="section-block">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-kicker">Funcionalidades Core</span>
+          <h2 class="section-title">Todo lo que necesitas para evacuar con seguridad</h2>
+          <p class="section-desc">
+            Diseñado bajo estándares HCI para responder a las necesidades de residentes, estudiantes, trabajadores y turistas en Lima Metropolitana y el Callao.
+          </p>
+        </div>
+
+        <div class="functions-grid">
+          <!-- Cuadrado 1 -->
+          <article class="function-square">
+            <div>
+              <div class="fn-top">
+                <div class="fn-icon" aria-hidden="true">📍</div>
+                <span class="fn-hu-tag">HU-08 a HU-16</span>
+              </div>
+              <h3 class="fn-title">Mapa de Zonas Seguras</h3>
+              <p class="fn-body">
+                Detecta tu ubicación automática o selecciona un punto en el mapa para visualizar parques, plazas y puntos de reunión cercanos con distancia exacta.
+              </p>
+            </div>
+            <a href="#demo" class="fn-link" data-demo-tab="tab-mapa">
+              Ir al mapa de zonas seguras <span>→</span>
+            </a>
+          </article>
+
+          <!-- Cuadrado 2 -->
+          <article class="function-square">
+            <div>
+              <div class="fn-top">
+                <div class="fn-icon" aria-hidden="true">🧭</div>
+                <span class="fn-hu-tag">HU-17 a HU-31</span>
+              </div>
+              <h3 class="fn-title">Rutas Peatonales y Guía por Voz</h3>
+              <p class="fn-body">
+                Traza la ruta peatonal principal y alternativas con flechas grandes de alto contraste, instrucciones breves paso a paso y guía auditiva.
+              </p>
+            </div>
+            <a href="#demo" class="fn-link" data-demo-tab="tab-mapa" data-start-nav="true">
+              Probar navegación paso a paso <span>→</span>
+            </a>
+          </article>
+
+          <!-- Cuadrado 3 -->
+          <article class="function-square">
+            <div>
+              <div class="fn-top">
+                <div class="fn-icon" aria-hidden="true">🎒</div>
+                <span class="fn-hu-tag">HU-01 a HU-07</span>
+              </div>
+              <h3 class="fn-title">Preparación, Mochila y Simulacros</h3>
+              <p class="fn-body">
+                Consulta protocolos Antes, Durante y Después para sismos, tsunamis e inundaciones, arma tu mochila de emergencia y practica en el simulador.
+              </p>
+            </div>
+            <a href="#demo" class="fn-link" data-demo-tab="tab-preparacion">
+              Ir a preparación y simulador <span>→</span>
+            </a>
+          </article>
+
+          <!-- Cuadrado 4 -->
+          <article class="function-square">
+            <div>
+              <div class="fn-top">
+                <div class="fn-icon" aria-hidden="true">🚨</div>
+                <span class="fn-hu-tag">HU-32 a HU-37</span>
+              </div>
+              <h3 class="fn-title">Alertas Oficiales y Modo Emergencia</h3>
+              <p class="fn-body">
+                Visualiza avisos verificados por INDECI e IGP con nivel de prioridad, hora de actualización y activación rápida de interfaz simplificada.
+              </p>
+            </div>
+            <a href="#demo" class="fn-link" data-demo-tab="tab-alertas">
+              Ver centro de alertas oficiales <span>→</span>
+            </a>
+          </article>
+
+          <!-- Cuadrado 5 -->
+          <article class="function-square">
+            <div>
+              <div class="fn-top">
+                <div class="fn-icon" aria-hidden="true">🚧</div>
+                <span class="fn-hu-tag">HU-38 a HU-44</span>
+              </div>
+              <h3 class="fn-title">Riesgos y Reportes Comunitarios</h3>
+              <p class="fn-body">
+                Identifica calles bloqueadas, escombros o zonas inundables reportadas por la comunidad y recalcula automáticamente tu recorrido seguro.
+              </p>
+            </div>
+            <a href="#demo" class="fn-link" data-demo-tab="tab-reportes">
+              Ir a reportes de obstáculos <span>→</span>
+            </a>
+          </article>
+
+          <!-- Cuadrado 6 -->
+          <article class="function-square">
+            <div>
+              <div class="fn-top">
+                <div class="fn-icon" aria-hidden="true">📶</div>
+                <span class="fn-hu-tag">HU-45 a HU-50</span>
+              </div>
+              <h3 class="fn-title">Modo Sin Conexión y Accesibilidad</h3>
+              <p class="fn-body">
+                Descarga previamente mapas y rutas de tu distrito para navegar sin internet, guarda lugares frecuentes y activa alto contraste o lectura fácil.
+              </p>
+            </div>
+            <a href="#demo" class="fn-link" data-demo-tab="tab-offline">
+              Configurar modo sin conexión <span>→</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SECCIÓN CÓMO FUNCIONA (USER FLOW EN 3 PASOS)
+         ========================================================= -->
+    <section id="como-funciona" class="section-block section-alt">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-kicker">Flujo de Evacuación</span>
+          <h2 class="section-title">¿Cómo funciona EvacuaPerú?</h2>
+          <p class="section-desc">
+            Reducimos la incertidumbre y el número de decisiones bajo estrés en tres pasos simples.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <h3>Ubícate o descarga tu zona</h3>
+            <p>
+              Comparte tu geolocalización en Lima o Callao (o selecciona un punto manual) y ten tus mapas guardados listos incluso si cae la red móvil.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <h3>Identifica la zona segura</h3>
+            <p>
+              El sistema destaca el punto seguro recomendado más cercano, verifica si existen vías bloqueadas o riesgo de tsunami y calcula la distancia peatonal.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <h3>Sigue la guía paso a paso</h3>
+            <p>
+              Avanza con flechas grandes de alto contraste e indicaciones por voz hasta recibir la confirmación visual de llegada al punto de encuentro.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SECCIÓN PROBAR DEMO (30+ HISTORIAS DE USUARIO CORE)
+         ========================================================= -->
+    <section id="demo" class="section-block">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-kicker">Prototipo Funcional Web</span>
+          <h2 class="section-title">Prueba la Demo Interactiva</h2>
+          <p class="section-desc">
+            Explora en vivo las funcionalidades correspondientes a las Historias de Usuario Core seleccionadas para la Landing Page.
+          </p>
+        </div>
+
+        <div class="demo-shell">
+          <!-- Barra superior de estado del sistema -->
+          <div class="demo-topbar">
+            <div class="demo-status-pills">
+              <strong>EvacuaPerú Live Demo</strong>
+              <span id="netStatusChip" class="status-chip chip-online">● Conectado (Datos actualizados)</span>
+              <span id="savedCountChip" class="status-chip" style="background: rgba(255,255,255,0.12); color:#fff;">💾 2 Lugares guardados</span>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn-emergency-toggle" id="btnEmergencyMode">
+                🚨 Activar Modo Emergencia (HU-36)
+              </button>
+            </div>
+          </div>
+
+          <!-- Pestañas de módulos -->
+          <div class="demo-tabs" role="tablist">
+            <button type="button" class="demo-tab-btn active" data-target="tab-mapa" role="tab">🗺️ Mapa y Rutas</button>
+            <button type="button" class="demo-tab-btn" data-target="tab-preparacion" role="tab">🎒 Preparación y Simulación</button>
+            <button type="button" class="demo-tab-btn" data-target="tab-alertas" role="tab">🚨 Alertas Oficiales</button>
+            <button type="button" class="demo-tab-btn" data-target="tab-reportes" role="tab">🚧 Riesgos y Reportes</button>
+            <button type="button" class="demo-tab-btn" data-target="tab-offline" role="tab">📶 Modo Sin Conexión</button>
+          </div>
+
+          <!-- TAB 1: MAPA, ZONAS SEGURAS Y RUTAS (HU-08 a HU-31) -->
+          <div id="tab-mapa" class="demo-panel active">
+            <div class="map-workspace">
+              <div>
+                <div class="map-controls">
+                  <input type="text" id="mapSearchInput" class="map-search-input" placeholder="Buscar distrito o lugar (ej. Miraflores, Callao, San Miguel)..." aria-label="Buscar ubicación en el mapa" />
+                  <button type="button" class="btn-demo-sm" id="btnSearchPlace">🔎 Buscar (HU-11)</button>
+                  <button type="button" class="btn-demo-sm" id="btnAutoLocate">📍 Mi ubicación (HU-09)</button>
+                  <button type="button" class="btn-demo-sm" id="btnSavePlace">💾 Guardar lugar (HU-49)</button>
+                </div>
+
+                <div class="svg-map-frame">
+                  <svg id="interactiveMapSvg" viewBox="0 0 680 390" width="100%" height="auto" style="display:block; cursor:crosshair;">
+                    <!-- Fondo urbano esquemático Lima / Costa -->
+                    <rect width="680" height="390" fill="#EDF3FA"/>
+                    <!-- Franja costera / Zona inundable (HU-40) -->
+                    <path d="M0 0 L135 0 L95 390 L0 390 Z" fill="#BBD9F7"/>
+                    <path d="M95 0 L165 0 L130 390 L75 390 Z" fill="#FFF3E0" opacity="0.85"/>
+                    <text x="18" y="36" fill="#1E4E8C" font-size="12" font-weight="700">OCÉANO PACÍFICO</text>
+                    <text x="86" y="210" fill="#E65100" font-size="11" font-weight="700" transform="rotate(-82 86 210)">ZONA RIESGO TSUNAMI / INUNDACIÓN</text>
+
+                    <!-- Calles y avenidas -->
+                    <g stroke="#CBD5E1" stroke-width="8">
+                      <line x1="150" y1="80" x2="660" y2="80"/>
+                      <line x1="140" y1="190" x2="660" y2="190"/>
+                      <line x1="130" y1="305" x2="660" y2="305"/>
+                      <line x1="250" y1="15" x2="250" y2="380"/>
+                      <line x1="430" y1="15" x2="430" y2="380"/>
+                      <line x1="585" y1="15" x2="585" y2="380"/>
+                    </g>
+
+                    <!-- Ruta Alternativa (punteada) -->
+                    <polyline id="altRouteLine" points="250,305 250,80 430,80" fill="none" stroke="#80D0DC" stroke-width="5" stroke-dasharray="10,7"/>
+
+                    <!-- Ruta Principal (HU-17, HU-18, HU-20) -->
+                    <polyline id="mainRouteLine" points="250,305 430,305 430,190" fill="none" stroke="#061E45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <!-- Obstáculo / Vía bloqueada (HU-38, HU-39) -->
+                    <g id="obstacleMarker" style="cursor:pointer;">
+                      <circle cx="340" cy="305" r="14" fill="#F28C28" stroke="#FFFFFF" stroke-width="2.5"/>
+                      <text x="340" y="310" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">!</text>
+                    </g>
+
+                    <!-- Zonas Seguras A, B y C (HU-12, HU-13) -->
+                    <g class="map-zone-pin" data-zone="A" style="cursor:pointer;">
+                      <rect x="392" y="152" width="76" height="36" rx="10" fill="#2E7D32" stroke="#FFFFFF" stroke-width="2.5"/>
+                      <text x="430" y="174" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">✓ Zona A</text>
+                    </g>
+
+                    <g class="map-zone-pin" data-zone="B" style="cursor:pointer;">
+                      <rect x="392" y="42" width="76" height="36" rx="10" fill="#4C6793" stroke="#FFFFFF" stroke-width="2.5"/>
+                      <text x="430" y="64" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">Zona B</text>
+                    </g>
+
+                    <g class="map-zone-pin" data-zone="C" style="cursor:pointer;">
+                      <rect x="547" y="152" width="76" height="36" rx="10" fill="#4C6793" stroke="#FFFFFF" stroke-width="2.5"/>
+                      <text x="585" y="174" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">Zona C</text>
+                    </g>
+
+                    <!-- Marcador Ubicación Usuario (HU-09, HU-10) -->
+                    <g id="userPinGroup" transform="translate(250, 305)">
+                      <circle r="15" fill="rgba(214, 40, 40, 0.25)"/>
+                      <circle r="8" fill="#D62828" stroke="#FFFFFF" stroke-width="2.5"/>
+                      <text x="0" y="25" text-anchor="middle" fill="#061E45" font-size="11" font-weight="800">Tu ubicación</text>
+                    </g>
+                  </svg>
+
+                  <div class="map-legend">
+                    <span><i class="legend-dot" style="background:#D62828;"></i>Tu posición (clic en mapa para mover)</span>
+                    <span><i class="legend-dot" style="background:#2E7D32;"></i>Zona segura recomendada</span>
+                    <span><i class="legend-dot" style="background:#061E45;"></i>Ruta peatonal principal</span>
+                    <span><i class="legend-dot" style="background:#F28C28;"></i>Obstáculo reportado</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel lateral de información y navegación paso a paso -->
+              <div class="side-panel-card">
+                <div>
+                  <span style="font-size:12px; font-weight:800; color:var(--safe-green); text-transform:uppercase;">Zona Segura Activa (HU-13 / HU-14)</span>
+                  <h3 id="selectedZoneTitle" style="font-size:20px; color:var(--navy-deep); margin-top:4px;">Zona A: Parque Kennedy (Miraflores)</h3>
+                  <p id="selectedZoneMeta" style="font-size:13.5px; color:var(--text-muted); margin-top:4px;">
+                    Espacio abierto • Altitud: 78 m s.n.m. • Distancia: <strong id="zoneDistanceText">350 m (4 min a pie)</strong>
+                  </p>
+                </div>
+
+                <!-- Selector de zonas alternativas (HU-16, HU-24) -->
+                <div>
+                  <label style="font-size:13px; font-weight:700; display:block; margin-bottom:8px;">Elegir zona segura o ruta alternativa:</label>
+                  <div style="display:flex; flex-direction:column; gap:8px;">
+                    <div class="zone-option selected" data-select-zone="A">
+                      <strong>✓ Zona A: Parque Kennedy</strong> <span style="font-size:12px; color:#2E7D32;">(Recomendada • 350 m)</span>
+                    </div>
+                    <div class="zone-option" data-select-zone="B">
+                      <strong>Zona B: Parque Reducto N° 2</strong> <span style="font-size:12px; color:#4A5568;">(Ruta alterna • 620 m)</span>
+                    </div>
+                    <div class="zone-option" data-select-zone="C">
+                      <strong>Zona C: Estadio Municipal</strong> <span style="font-size:12px; color:#4A5568;">(Alta capacidad • 780 m)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Controles de ruta y recálculo (HU-19, HU-23) -->
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn-demo-primary" id="btnStartNavigation" style="flex:1;">
+                    🧭 Iniciar guía paso a paso
+                  </button>
+                  <button type="button" class="btn-demo-sm" id="btnRecalculateRoute" title="Evitar obstáculo reportado">
+                    🔄 Recalcular (HU-23)
+                  </button>
+                </div>
+
+                <!-- Caja de navegación activa paso a paso (HU-25 a HU-31) -->
+                <div class="nav-banner" id="navigationBox">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:12px; font-weight:700; color:#80D0DC;">GUÍA PEATONAL (HU-25 - HU-31)</span>
+                    <button type="button" id="btnVoiceGuide" class="btn-demo-sm" style="padding:4px 10px; font-size:12px;">
+                      🔊 Voz: OFF
+                    </button>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:12px; margin-top:10px;">
+                    <div id="navArrowIcon" style="font-size:32px; background:rgba(255,255,255,0.14); width:52px; height:52px; border-radius:12px; display:flex; align-items:center; justify-content:center;">
+                      ⬆️
+                    </div>
+                    <div>
+                      <div id="navStepInstruction" style="font-size:16px; font-weight:700;">Presiona "Iniciar guía" para evacuar</div>
+                      <div id="navRemainingText" style="font-size:12.5px; color:#CBD5E1;">Distancia restante: 350 m</div>
+                    </div>
+                  </div>
+                  <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" id="navProgressFill"></div>
+                  </div>
+                  <button type="button" class="btn-demo-sm" id="btnNextStep" style="width:100%; margin-top:4px;">
+                    Avanzar siguiente tramo →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: PREPARACIÓN, MOCHILA Y SIMULACIÓN (HU-01 a HU-07) -->
+          <div id="tab-preparacion" class="demo-panel">
+            <div class="two-col-grid">
+              <div class="info-box">
+                <h3 style="color:var(--navy-deep); font-size:20px;">Guía de Acción por Tipo de Emergencia (HU-01 - HU-04)</h3>
+                <div class="stage-pills" id="hazardTypePills">
+                  <button type="button" class="stage-pill active" data-hazard="sismo">🏚️ Sismos</button>
+                  <button type="button" class="stage-pill" data-hazard="tsunami">🌊 Tsunamis</button>
+                  <button type="button" class="stage-pill" data-hazard="inundacion">🌧️ Inundaciones</button>
+                </div>
+                <div id="hazardContentBox" style="background:#FFFFFF; padding:16px; border-radius:12px; border:1px solid var(--border-light);">
+                  <!-- Dinámico via JS -->
+                </div>
+
+                <hr style="margin:20px 0; border:none; border-top:1px solid var(--border-light);" />
+
+                <h3 style="color:var(--navy-deep); font-size:18px;">Simulador de Evacuación Rápida (HU-06 / HU-07)</h3>
+                <p style="font-size:13.5px; color:var(--text-muted); margin:6px 0 12px;">
+                  Escenario: Ocurre un sismo fuerte cerca de la Costa Verde. ¿Cuál es la secuencia correcta?
+                </p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn-demo-sm sim-choice" data-correct="false">Correr por escaleras durante el sismo</button>
+                  <button type="button" class="btn-demo-sm sim-choice" data-correct="true">Protegerse, esperar que pase y evacuar a zona alta</button>
+                </div>
+                <p id="simFeedback" style="font-size:13.5px; font-weight:700; margin-top:10px; color:var(--navy-deep);"></p>
+              </div>
+
+              <div class="info-box">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <h3 style="color:var(--navy-deep); font-size:20px;">Mochila de Emergencia (HU-05)</h3>
+                  <span id="backpackScore" style="font-weight:800; color:var(--safe-green);">4 / 6 listos</span>
+                </div>
+                <p style="font-size:13.5px; color:var(--text-muted); margin-top:4px;">Marca los elementos que ya tienes preparados en casa:</p>
+                <div id="backpackList" style="margin-top:12px;">
+                  <label class="checklist-item"><input type="checkbox" class="bp-check" checked /> Agua potable embotellada (2 litros por persona)</label>
+                  <label class="checklist-item"><input type="checkbox" class="bp-check" checked /> Alimentos no perecibles y enlatados</label>
+                  <label class="checklist-item"><input type="checkbox" class="bp-check" checked /> Botiquín de primeros auxilios y medicinas</label>
+                  <label class="checklist-item"><input type="checkbox" class="bp-check" checked /> Linterna con pilas y silbato de emergencia</label>
+                  <label class="checklist-item"><input type="checkbox" class="bp-check" /> Radio portátil a pilas para escuchar al IGP/INDECI</label>
+                  <label class="checklist-item"><input type="checkbox" class="bp-check" /> Copia de DNI, dinero en efectivo y manta polar</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: ALERTAS OFICIALES (HU-32 a HU-37) -->
+          <div id="tab-alertas" class="demo-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+              <div>
+                <h3 style="font-size:20px; color:var(--navy-deep);">Centro de Alertas Oficiales Verificadas</h3>
+                <p style="font-size:14px; color:var(--text-muted);">Diferenciación por nivel de prioridad, ícono y fuente institucional (INDECI / IGP / DHN).</p>
+              </div>
+              <button type="button" class="btn-demo-primary" id="btnSimulateAlert">+ Simular nueva alerta SASPe (HU-32)</button>
+            </div>
+
+            <div id="alertsContainer">
+              <div class="alert-card alert-critical">
+                <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                  <strong>🚨 EMERGENCIA • SISMO PERCIBIDO EN COSTA CENTRAL</strong>
+                  <span style="font-size:12px; font-weight:700;">Fuente: IGP / SASPe • Actualizado: Hoy, 18:45</span>
+                </div>
+                <p style="font-size:14px; margin-top:6px;">
+                  Magnitud preliminar 6.1 Mw a 45 km al oeste del Callao. Mantenga la calma, ubíquese en zona segura interna y evacúe ordenadamente al finalizar el movimiento.
+                </p>
+              </div>
+
+              <div class="alert-card alert-warn">
+                <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                  <strong>⚠️ PRECAUCIÓN • VIGILANCIA EN LITORAL COSTERO</strong>
+                  <span style="font-size:12px; font-weight:700;">Fuente: Dirección de Hidrografía y Navegación • Hoy, 18:48</span>
+                </div>
+                <p style="font-size:14px; margin-top:6px;">
+                  Se recomienda alejarse de playas de La Punta, Chorrillos y Costa Verde mientras se evalúa el nivel del mar.
+                </p>
+              </div>
+
+              <div class="alert-card alert-info">
+                <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                  <strong>ℹ️ INFORMACIÓN • SIMULACRO NACIONAL MULTIPELIGRO</strong>
+                  <span style="font-size:12px; font-weight:700;">Fuente: INDECI Perú • Vigente</span>
+                </div>
+                <p style="font-size:14px; margin-top:6px;">
+                  Identifica previamente las zonas seguras externas en tu centro de estudios, trabajo y vivienda.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: RIESGOS Y REPORTES COMUNITARIOS (HU-38 a HU-44) -->
+          <div id="tab-reportes" class="demo-panel">
+            <div class="two-col-grid">
+              <div class="info-box">
+                <h3 style="font-size:20px; color:var(--navy-deep); margin-bottom:10px;">Reportar Obstáculo o Vía Bloqueada (HU-41 - HU-42)</h3>
+                <form id="communityReportForm" style="display:flex; flex-direction:column; gap:12px;">
+                  <div>
+                    <label style="font-size:13px; font-weight:700; display:block; margin-bottom:4px;">Tipo de incidencia:</label>
+                    <select id="reportType" style="width:100%; padding:10px; border-radius:10px; border:1px solid var(--border-light);">
+                      <option value="Ruta bloqueada por escombros">🚫 Ruta bloqueada por escombros</option>
+                      <option value="Zona inundada / aniego">🌊 Zona inundada / aniego</option>
+                      <option value="Infraestructura dañada / grietas">🚧 Infraestructura dañada / poste caído</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label style="font-size:13px; font-weight:700; display:block; margin-bottom:4px;">Ubicación o referencia:</label>
+                    <input type="text" id="reportLocation" required placeholder="Ej. Av. La Marina cdra. 18, San Miguel" style="width:100%; padding:10px; border-radius:10px; border:1px solid var(--border-light);" />
+                  </div>
+                  <button type="submit" class="btn-demo-primary">Enviar reporte comunitario</button>
+                </form>
+              </div>
+
+              <div class="info-box">
+                <h3 style="font-size:20px; color:var(--navy-deep); margin-bottom:10px;">Reportes Agrupados en Tiempo Real (HU-43 - HU-44)</h3>
+                <div id="communityReportsList" style="display:flex; flex-direction:column; gap:10px;">
+                  <div style="background:#FFFFFF; padding:12px; border-radius:10px; border-left:4px solid var(--risk-orange);">
+                    <strong>🚫 Ruta bloqueada por escombros</strong>
+                    <div style="font-size:13px; color:var(--text-muted);">Av. José Pardo cdra. 6 • Confirmado por <strong>14 usuarios</strong></div>
+                  </div>
+                  <div style="background:#FFFFFF; padding:12px; border-radius:10px; border-left:4px solid var(--alert-red);">
+                    <strong>🌊 Acceso costero restringido</strong>
+                    <div style="font-size:13px; color:var(--text-muted);">Bajada Balta - Costa Verde • Confirmado por <strong>9 usuarios</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: MODO SIN CONEXIÓN / OFFLINE (HU-45 a HU-48) -->
+          <div id="tab-offline" class="demo-panel">
+            <div class="two-col-grid">
+              <div class="info-box">
+                <h3 style="font-size:20px; color:var(--navy-deep); margin-bottom:8px;">Descargar Mapas y Rutas Offline (HU-45)</h3>
+                <p style="font-size:14px; color:var(--text-muted); margin-bottom:14px;">
+                  Almacena localmente las zonas seguras y rutas peatonales de tu distrito para consultarlas sin internet durante un sismo.
+                </p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+                  <select id="offlineDistrictSelect" style="flex:1; padding:10px; border-radius:10px; border:1px solid var(--border-light);">
+                    <option value="Miraflores y Barranco (4.2 MB)">Miraflores y Barranco (4.2 MB)</option>
+                    <option value="Callao y La Punta (5.1 MB)">Callao y La Punta (5.1 MB)</option>
+                    <option value="Jesús María y San Miguel (3.8 MB)">Jesús María y San Miguel (3.8 MB)</option>
+                    <option value="San Juan de Miraflores y Surco (4.6 MB)">San Juan de Miraflores y Surco (4.6 MB)</option>
+                  </select>
+                  <button type="button" class="btn-demo-primary" id="btnDownloadOffline">⬇️ Descargar paquete</button>
+                </div>
+                <button type="button" class="btn-demo-sm" id="btnToggleOfflineSim">
+                  Simular pérdida de conexión a internet (HU-47)
+                </button>
+              </div>
+
+              <div class="info-box">
+                <h3 style="font-size:20px; color:var(--navy-deep); margin-bottom:8px;">Paquetes Disponibles Sin Conexión (HU-46 - HU-48)</h3>
+                <div id="offlinePackagesList" style="display:flex; flex-direction:column; gap:10px;">
+                  <div style="background:#FFFFFF; padding:12px; border-radius:10px; border:1px solid var(--border-light);">
+                    <strong>✓ Miraflores y Barranco</strong>
+                    <div style="font-size:12.5px; color:var(--safe-green);">Descargado • 12 zonas seguras y 8 rutas listas offline</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- ============================================================
+     SECCIÓN EXTRA: VIDEO PREVENTIVO OFICIAL (INDECI)
+     ============================================================ -->
+<section id="video-preventivo" class="section-block">
+  <div class="section-inner">
+    <div style="text-align: center; max-width: 720px; margin: 0 auto 2rem;">
+      <span style="display: inline-block; background: #EFF6FF; color: #061E45; font-size: 0.8rem; font-weight: 700; padding: 0.35rem 0.85rem; border-radius: 999px; margin-bottom: 0.75rem;">
+        Material Oficial de Prevención • INDECI Perú
+      </span>
+      <h2 style="font-size: 1.85rem; color: #061E45; margin-bottom: 0.5rem;">
+        Te invitamos a conocer sobre las medidas de preparación ante sismos
+      </h2>
+      <p style="color: #475569; font-size: 1rem; line-height: 1.6;">
+        Revisa las recomendaciones oficiales de Defensa Civil para proteger tu vida y la de tu familia ante un movimiento telúrico.
+      </p>
+    </div>
+
+    <!-- Contenedor responsivo 16:9 del video de YouTube -->
+    <div style="max-width: 840px; margin: 0 auto; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 30px rgba(6, 30, 69, 0.12); border: 1px solid #E2E8F0; background: #000;">
+      <div style="position: relative; padding-bottom: 56.25%; height: 0;">
+        <iframe 
+  src="https://www.youtube.com/embed/XY0SIyuoqqQ?si=G_zoysRvZe4BRYCC&amp;start=1" 
+  title="YouTube video player" 
+  style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+  referrerpolicy="strict-origin-when-cross-origin" 
+  allowfullscreen>
+</iframe>
+      </div>
+    </div>
+  </div>
+</section>
+    <!-- =========================================================
+         6. SECCIÓN EL EQUIPO (5 INTEGRANTES + FOTO + TEXTO EDITABLE)
+         ========================================================= -->
+    <section id="equipo" class="section-block section-alt">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-kicker">Startup Team • UPC</span>
+          <h2 class="section-title">Nuestro Equipo</h2>
+          <p class="section-desc">
+            Haz clic en el círculo de foto de cada integrante para cargar su fotografía y edita la descripción directamente.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <!-- Integrante 1 -->
+          <!-- Integrante 1 -->
+    <article class="team-card">
+      <img src="../assets/images/jose.png" alt="Orihuela Castillo, Jose Adrian" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; display: block;" />
+      <h3 class="team-name">Orihuela Castillo, Jose Adrian</h3>
+      <div class="team-code">U202514623</div>
+      <div class="team-career">Ingeniería de Sistemas de Información</div>
+      <p class="team-editable-text">Encargado de estructurar el mapa de Lima y Callao, ubicar las zonas seguras y plantear el trazado de rutas peatonales.</p>
+    </article>
+
+    <!-- Integrante 2 -->
+    <article class="team-card">
+      <img src="../assets/images/elmer.png" alt="Pérez Carita, Elmer Ivan" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; display: block;" />
+      <h3 class="team-name">Pérez Carita, Elmer Ivan</h3>
+      <div class="team-code">U20251g852</div>
+      <div class="team-career">Ingeniería de Sistemas de Información</div>
+      <p class="team-editable-text">Enfocado en la descarga de mapas por distrito, el ahorro de datos y que la plataforma funcione bien en celulares básicos.</p>
+    </article>
+
+          <!-- Integrante 3 -->
+    <article class="team-card">
+      <img src="../assets/images/analy.png" alt="Quispe Rado, Analy Lucero" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; display: block;" />
+      <h3 class="team-name">Quispe Rado, Analy Lucero</h3>
+      <div class="team-code">U20251g635</div>
+      <div class="team-career">Ingeniería de Sistemas de Información</div>
+      <p class="team-editable-text">Encargada de analizar las necesidades de los usuarios, redactar las guías ante emergencias y diseñar el simulador preventivo.</p>
+    </article>
+
+    <!-- Integrante 4 -->
+    <article class="team-card">
+      <img src="../assets/images/andre.png" alt="Reátegui Rivera, André Marco Alexander" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; display: block;" />
+      <h3 class="team-name">Reátegui Rivera, André Marco Alexander</h3>
+      <div class="team-code">U20251d950</div>
+      <div class="team-career">Ingeniería de Software</div>
+      <p class="team-editable-text">Coordina la definición del problema, hipótesis Lean UX, indicadores de evaluación y el análisis de resultados con usuarios.</p>
+    </article>
+
+    <!-- Integrante 5 -->
+    <article class="team-card">
+      <img src="../assets/images/juan.png" alt="Tenorio Huamaní, Juan Manuel" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; display: block;" />
+      <h3 class="team-name">Tenorio Huamaní, Juan Manuel</h3>
+      <div class="team-code">U202514975</div>
+      <div class="team-career">Ingeniería de Software</div>
+      <p class="team-editable-text">Encargado de diseñar la experiencia en situaciones de emergencia, priorizando el alto contraste, indicaciones breves y guía por voz.</p>
+    </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       7. PIE DE PÁGINA INSTITUCIONAL (FIEL A CAPTURA FIGMA)
+       ========================================================= -->
+  <footer class="footer-institutional" role="contentinfo">
+    <div class="footer-grid">
+      <!-- Columna 1: Marca -->
+      <div class="footer-col">
+        <div class="footer-brand">
+          <img src="../assets/images/mi-logo1.png" alt="Logo EvacuaPerú" style="height: 38px; width: auto;" />
+        </div>
+        <p class="footer-tagline">
+          Plataforma de prevención y respuestas ante emergencias.
+        </p>
+      </div>
+
+      <!-- Columna 2: Enlaces útiles -->
+      <div class="footer-col">
+        <div class="footer-heading">Enlaces útiles</div>
+        <ul class="footer-links-list">
+          <li>
+            <a href="https://www.gob.pe/indeci" target="_blank" rel="noopener noreferrer">
+              <span>🌐</span> INDECI
+            </a>
+          </li>
+          <li>
+            <a href="https://www.gob.pe/minam" target="_blank" rel="noopener noreferrer">
+              <span>🇵🇪</span> MINAM
+            </a>
+          </li>
+          <li>
+            <a href="https://www.gob.pe/igp" target="_blank" rel="noopener noreferrer">
+              <span>📡</span> IGP - SASPe
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Columna 3: Síguenos -->
+      <div class="footer-col">
+        <div class="footer-heading">Síguenos</div>
+        <div class="social-row">
+          <a href="#inicio" class="social-circle" aria-label="YouTube EvacuaPerú">▶</a>
+          <a href="#inicio" class="social-circle" aria-label="Instagram EvacuaPerú">◎</a>
+          <a href="#inicio" class="social-circle" aria-label="Facebook EvacuaPerú">f</a>
+          <a href="#inicio" class="social-circle" aria-label="X EvacuaPerú">𝕏</a>
+        </div>
+      </div>
+
+      <!-- Columna 4: Emblema Perú preparado, Perú más seguro -->
+      <div class="footer-col footer-emblem-box">
+        <svg width="130" height="58" viewBox="0 0 150 64" fill="none" aria-hidden="true">
+          <path d="M12 46 L52 14 L75 30 L102 10 L138 46" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18 52 C55 38, 95 38, 132 52" stroke="#D62828" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="52" y="32" width="10" height="14" stroke="#FFFFFF" stroke-width="1.8"/>
+          <rect x="66" y="26" width="12" height="20" stroke="#FFFFFF" stroke-width="1.8"/>
+          <rect x="82" y="30" width="11" height="16" stroke="#FFFFFF" stroke-width="1.8"/>
+        </svg>
+        <div class="footer-emblem-caption">Perú preparado,<br/>Perú más seguro</div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Evacua Perú. Todos los derechos reservados.</span>
+      <span>|</span>
+      <a href="#inicio">Política de privacidad</a>
+      <span>|</span>
+      <a href="#inicio">Términos de uso</a>
+      <span>|</span>
+      <button type="button" id="btnOpenHuMatrix">📋 Matriz de 30+ HU Implementadas (Sección 5.1)</button>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       8. CHATBOT FLOTANTE CON IA (ACOMPAÑA EN TODA LA LANDING)
+       ========================================================= -->
+  <div class="chatbot-widget" id="chatbotWidget">
+    <div class="chatbot-window" id="chatbotWindow" role="dialog" aria-label="Asistente IA de EvacuaPerú">
+      <div class="chatbot-header">
+        <div class="chatbot-header-info">
+          <div class="chatbot-avatar">IA</div>
+          <div>
+            <div style="font-weight:700; font-size:14px;">Asistente EvacuaPerú</div>
+            <div style="font-size:11px; color:#A5D6A7;">● En línea • Prevención y rutas</div>
+          </div>
+        </div>
+        <button type="button" id="btnCloseChat" style="background:none; border:none; color:#fff; font-size:18px; cursor:pointer;" aria-label="Cerrar chat">✕</button>
+      </div>
+
+      <div class="chatbot-messages" id="chatMessages">
+        <div class="chat-msg bot">
+          ¡Hola! Soy el asistente IA de <strong>EvacuaPerú</strong>. Pregúntame qué hacer en un sismo o tsunami, cómo armar tu mochila de emergencia o cómo usar la plataforma.
+        </div>
+      </div>
+
+      <div class="chatbot-quick-chips">
+        <button type="button" class="quick-chip" data-q="¿Qué hago durante un sismo?">¿Qué hago en un sismo?</button>
+        <button type="button" class="quick-chip" data-q="¿Qué lleva la mochila de emergencia?">Mochila de emergencia</button>
+        <button type="button" class="quick-chip" data-q="¿Cómo funciona el modo sin conexión?">Modo sin internet</button>
+      </div>
+
+      <form class="chatbot-input-row" id="chatForm">
+        <input type="text" id="chatInput" class="chatbot-input" placeholder="Escribe tu pregunta aquí..." autocomplete="off" required />
+        <button type="submit" class="chatbot-send">Enviar</button>
+      </form>
+    </div>
+
+    <button type="button" class="chatbot-fab" id="btnToggleChat" aria-label="Abrir asistente virtual IA">
+      <span class="chatbot-badge-dot"></span>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       9. MODAL DE ACCESO / LUGARES GUARDADOS (HU-49)
+       ========================================================= -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 style="color:var(--navy-deep);">Cuenta y Lugares Guardados (HU-49)</h3>
+        <button type="button" class="btn-demo-sm" data-close-modal="loginModal">✕</button>
+      </div>
+      <form id="loginForm" style="display:flex; flex-direction:column; gap:12px;">
+        <input type="email" required placeholder="Correo electrónico (ej. usuario@upc.edu.pe)" style="padding:10px; border-radius:10px; border:1px solid var(--border-light);" />
+        <input type="password" required placeholder="Contraseña" style="padding:10px; border-radius:10px; border:1px solid var(--border-light);" />
+        <button type="submit" class="btn-demo-primary">Ingresar a EvacuaPerú</button>
+      </form>
+      <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-light);">
+        <strong style="font-size:13.5px; color:var(--navy-deep);">Tus lugares guardados de acceso rápido:</strong>
+        <ul id="savedPlacesModalList" style="margin-top:8px; padding-left:18px; font-size:13.5px; color:var(--text-muted);">
+          <li>🏠 Casa (Miraflores - Zona A)</li>
+          <li>🎓 Universidad UPC (Campus Monterrico)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       10. MODAL MATRIZ DE TRAZABILIDAD 30+ HU (RÚBRICA 5.1)
+       ========================================================= -->
+  <div class="modal-backdrop" id="huMatrixModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="color:var(--navy-deep);">Trazabilidad de 30+ Historias de Usuario Core (Sección 5.1)</h3>
+        <button type="button" class="btn-demo-sm" data-close-modal="huMatrixModal">✕</button>
+      </div>
+      <table class="hu-table">
+        <thead>
+          <tr>
+            <th>Épica</th>
+            <th>HU Implementadas</th>
+            <th>Sección en Landing Page</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>E1. Preparación</strong></td>
+            <td>HU-01, HU-02, HU-03, HU-04, HU-05, HU-06, HU-07</td>
+            <td>Demo → Preparación, Mochila y Simulación</td>
+          </tr>
+          <tr>
+            <td><strong>E2. Mapa y Zonas Seguras</strong></td>
+            <td>HU-08, HU-09, HU-10, HU-11, HU-12, HU-13, HU-14, HU-15, HU-16</td>
+            <td>Demo → Mapa interactivo y selector de zonas</td>
+          </tr>
+          <tr>
+            <td><strong>E3. Rutas de Evacuación</strong></td>
+            <td>HU-17, HU-18, HU-19, HU-20, HU-21, HU-22, HU-23, HU-24</td>
+            <td>Demo → Ruta principal, alternativas y recálculo</td>
+          </tr>
+          <tr>
+            <td><strong>E4. Navegación Paso a Paso</strong></td>
+            <td>HU-25, HU-26, HU-27, HU-28, HU-29, HU-30, HU-31</td>
+            <td>Demo → Banner de guía con flechas, voz y progreso</td>
+          </tr>
+          <tr>
+            <td><strong>E5. Alertas Oficiales</strong></td>
+            <td>HU-32, HU-33, HU-34, HU-35, HU-36, HU-37</td>
+            <td>Demo → Alertas INDECI/IGP + Modo Emergencia</td>
+          </tr>
+          <tr>
+            <td><strong>E6. Riesgos y Reportes</strong></td>
+            <td>HU-38, HU-39, HU-40, HU-41, HU-42, HU-43, HU-44</td>
+            <td>Demo → Obstáculos en mapa y reportes comunitarios</td>
+          </tr>
+          <tr>
+            <td><strong>E7 - E8. Offline y Accesibilidad</strong></td>
+            <td>HU-45, HU-46, HU-47, HU-48, HU-49, HU-50</td>
+            <td>Navbar Accesibilidad, Login y Modo Sin Conexión</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
