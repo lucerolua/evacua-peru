@@ -1604,3 +1604,15 @@ footer.footer-institutional {
     left: 18px;
   }
 }
+/* Barra de navegación fija al hacer scroll */
+header,
+.navbar,
+nav {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  background-color: #FFFFFF !important;
+  box-shadow: 0 2px 10px rgba(6, 30, 69, 0.08) !important;
+  width: 100% !important;
+}
