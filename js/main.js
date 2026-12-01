@@ -36,13 +36,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const synth = window.speechSynthesis;
 
   function getSpanishVoice() {
+    if (!synth) return null;
     const voices = synth.getVoices();
     return (
       voices.find((v) => v.lang.includes("es-PE")) ||
       voices.find((v) => v.lang.includes("es-419")) ||
       voices.find((v) => v.lang.includes("es-ES")) ||
-      voices.find((v) => v.lang.startsWith("es"))
+      voices.find((v) => v.lang.startsWith("es")) ||
+      null
     );
+  }
+
+  function resetVoiceButton() {
+    isSpeaking = false;
+    if (btnVoice) {
+      btnVoice.classList.remove("speaking-active");
+      btnVoice.innerHTML = "🔊 <span>Asistente de Voz</span>";
+    }
   }
 
   function speakText(text) {
@@ -51,28 +61,35 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    synth.cancel();
+    // En móvil, solo cancelar si ya está hablando para no bloquear el primer toque
+    if (synth.speaking || synth.pending) {
+      synth.cancel();
+    }
 
-    const utterance = new SpeechSynthesisUtterance(text);
-    const voice = getSpanishVoice();
-    if (voice) utterance.voice = voice;
-    utterance.lang = "es-PE";
-    utterance.rate = 1.02;
-    utterance.pitch = 1.0;
+    setTimeout(() => {
+      const utterance = new SpeechSynthesisUtterance(text);
+      const voice = getSpanishVoice();
+      if (voice) utterance.voice = voice;
+      utterance.lang = "es-ES";
+      utterance.rate = 1.0;
+      utterance.pitch = 1.0;
 
-    utterance.onstart = () => {
-      isSpeaking = true;
-      btnVoice.classList.add("speaking-active");
-      btnVoice.innerHTML = "⏹️ <span>Detener Voz</span>";
-    };
+      utterance.onstart = () => {
+        isSpeaking = true;
+        btnVoice.classList.add("speaking-active");
+        btnVoice.innerHTML = "⏹️ <span>Detener Voz</span>";
+      };
 
-    utterance.onend = utterance.onerror = () => {
-      isSpeaking = false;
-      btnVoice.classList.remove("speaking-active");
-      btnVoice.innerHTML = "🔊 <span>Asistente de Voz</span>";
-    };
+      utterance.onend = () => {
+        resetVoiceButton();
+      };
 
-    synth.speak(utterance);
+      utterance.onerror = () => {
+        resetVoiceButton();
+      };
+
+      synth.speak(utterance);
+    }, 60);
   }
 
   function buildPageSummary() {
@@ -93,13 +110,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (btnVoice) {
-    btnVoice.addEventListener("click", () => {
+    btnVoice.addEventListener("click", (e) => {
+      e.stopPropagation();
       if (isSpeaking || synth.speaking) {
         synth.cancel();
-        isSpeaking = false;
-        btnVoice.classList.remove("speaking-active");
-        btnVoice.innerHTML = "🔊 <span>Asistente de Voz</span>";
+        resetVoiceButton();
       } else {
+        // Feedback inmediato al tocar el botón
+        btnVoice.innerHTML = "⏳ <span>Iniciando...</span>";
         speakText(buildPageSummary());
       }
     });
@@ -114,8 +132,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    if (speechSynthesis.onvoiceschanged !== undefined) {
-      speechSynthesis.onvoiceschanged = getSpanishVoice;
+    if (synth && synth.onvoiceschanged !== undefined) {
+      synth.onvoiceschanged = getSpanishVoice;
     }
   }
 
