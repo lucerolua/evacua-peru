@@ -26,10 +26,6 @@
       </a>
       
 
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-label="Abrir menú de navegación">
-        ☰ Menú
-      </button>
-
       <nav aria-label="Navegación principal">
         <ul class="nav-links" id="navLinks">
           <li><a href="#inicio" class="active">Inicio</a></li>
@@ -101,16 +97,17 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="btn-a11y" id="btnContrast" title="Activar alto contraste (HU-50)">
-           Accesibilidad
-        </button>
-        <button type="button" class="btn-pill-outline" id="btnOpenLogin">
-          Iniciar sesión
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="8" r="4"/>
-            <path d="M5 20c1.5-4 12.5-4 14 0"/>
-          </svg>
-        </button>
+        <!-- Botón de Menú destacado a la derecha en móvil -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-label="Abrir menú de navegación">
+      ☰ Menú
+    </button>
+  </div>
+</header>
+
+<!-- Botón flotante de Accesibilidad (conserva id="btnContrast" para tu JS) -->
+<button type="button" class="btn-a11y floating-a11y-btn" id="btnContrast" title="Activar alto contraste (HU-50)">
+  ♿ <span>Accesibilidad</span>
+</button>
       </div>
     </div>
   </header>
