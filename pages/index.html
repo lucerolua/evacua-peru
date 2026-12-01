@@ -97,17 +97,27 @@
       </nav>
 
       <div class="nav-actions">
-        <!-- Botón de Menú destacado a la derecha en móvil -->
-    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-label="Abrir menú de navegación">
-      ☰ Menú
-    </button>
-  </div>
-</header>
+        <!-- Botón de Voz IA (en PC se muestra en la barra, en móvil flota abajo) -->
+        <button type="button" class="btn-a11y floating-a11y-btn" id="btnContrast" aria-label="Activar asistente de voz para lectura en pantalla" title="Asistente de voz IA">
+          🔊 <span>Asistente de Voz</span>
+        </button>
 
-<!-- Botón flotante de Asistente de Voz IA -->
-<button type="button" class="btn-a11y floating-a11y-btn" id="btnContrast" aria-label="Activar asistente de voz para lectura en pantalla" title="Asistente de voz IA">
-  🔊 <span>Asistente de Voz</span>
-</button>
+        <!-- Botón Iniciar sesión (solo escritorio) -->
+        <button type="button" class="btn-login-nav" id="btnOpenLogin">
+          Iniciar sesión
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </button>
+
+        <!-- Botón de Menú destacado a la derecha en móvil -->
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-label="Abrir menú de navegación">
+          ☰ Menú
+        </button>
+      </div>
+    </div>
+  </header>
 
   <main>
     <!-- =========================================================
