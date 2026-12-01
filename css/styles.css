@@ -1724,3 +1724,45 @@ header.navbar {
     display: none !important;
   }
 }
+/* SOLO VERSIÓN MÓVIL (<= 900px) */
+@media (max-width: 900px) {
+  header.navbar .nav-container {
+    height: 76px !important;
+    padding: 0 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  /* Quitar el botón Iniciar sesión de la barra superior en móvil */
+  header.navbar .btn-login-nav {
+    display: none !important;
+  }
+
+  /* Enviar el botón de voz abajo a la izquierda, igual al botón de chat */
+  header.navbar .floating-a11y-btn {
+    position: fixed !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: 22px !important;
+    left: 20px !important;
+    width: 56px !important;
+    height: 56px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    background: #061E45 !important;
+    color: #FFFFFF !important;
+    border: 2px solid #FFFFFF !important;
+    box-shadow: 0 6px 18px rgba(6, 30, 69, 0.28) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 22px !important;
+    z-index: 9998 !important;
+  }
+
+  /* Ocultar el texto "Asistente de Voz" en móvil para que quede redondo como el chat */
+  header.navbar .floating-a11y-btn span {
+    display: none !important;
+  }
+}
