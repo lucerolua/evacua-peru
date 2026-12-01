@@ -1543,7 +1543,7 @@ footer.footer-institutional {
     cursor: pointer;
   }
 
-  /* Corregir ancho completo en la portada (Hero) y secciones */
+  /* Corregir ancho completo sin que colapsen los hijos (como el video) */
   html, body {
     overflow-x: hidden;
     width: 100%;
@@ -1563,11 +1563,31 @@ footer.footer-institutional {
     box-sizing: border-box !important;
   }
 
+  /* Evita que el contenedor del video colapse a 0px dentro de flex */
+  .section-inner > div,
+  #video-preventivo .section-inner > div {
+    width: 100% !important;
+  }
+
   .hero-content,
-  .hero-visual,
   .hero-card {
     width: 100% !important;
     max-width: 100% !important;
+  }
+
+  /* Limitar el tamaño de la ilustración de portada en celular */
+  .hero-visual,
+  .hero-image,
+  .hero-illustration,
+  .hero-container img,
+  .hero-section svg {
+    width: 100% !important;
+    max-width: 300px !important;
+    max-height: 240px !important;
+    height: auto !important;
+    object-fit: contain !important;
+    margin: 1.25rem auto 0 auto !important;
+    display: block !important;
   }
 
   /* En celular, accesibilidad se muestra como botón circular compacto */
