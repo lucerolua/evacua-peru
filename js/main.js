@@ -30,22 +30,93 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // 2. ACCESIBILIDAD VISUAL (HU-50: Alto contraste + Texto ampliado)
-  const btnContrast = document.getElementById("btnContrast");
-  let a11yLevel = 0;
-  if (btnContrast) {
-    btnContrast.addEventListener("click", () => {
-      a11yLevel = (a11yLevel + 1) % 3;
-      document.body.classList.remove("high-contrast", "large-text");
-      if (a11yLevel === 1) {
-        document.body.classList.add("high-contrast");
-        btnContrast.textContent = "👁️ Alto Contraste ON";
-      } else if (a11yLevel === 2) {
-        document.body.classList.add("high-contrast", "large-text");
-        btnContrast.textContent = "👁️ Contraste + Texto XL";
+// 2. ASISTENTE DE VOZ IA PARA DISCAPACIDAD VISUAL (WEB SPEECH)
+  const btnVoice = document.getElementById("btnContrast");
+  let isSpeaking = false;
+  const synth = window.speechSynthesis;
+
+  function getSpanishVoice() {
+    const voices = synth.getVoices();
+    return (
+      voices.find((v) => v.lang.includes("es-PE")) ||
+      voices.find((v) => v.lang.includes("es-419")) ||
+      voices.find((v) => v.lang.includes("es-ES")) ||
+      voices.find((v) => v.lang.startsWith("es"))
+    );
+  }
+
+  function speakText(text) {
+    if (!("speechSynthesis" in window)) {
+      alert("Tu navegador no soporta lectura por voz.");
+      return;
+    }
+
+    synth.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    const voice = getSpanishVoice();
+    if (voice) utterance.voice = voice;
+    utterance.lang = "es-PE";
+    utterance.rate = 1.02;
+    utterance.pitch = 1.0;
+
+    utterance.onstart = () => {
+      isSpeaking = true;
+      btnVoice.classList.add("speaking-active");
+      btnVoice.innerHTML = "⏹️ <span>Detener Voz</span>";
+    };
+
+    utterance.onend = utterance.onerror = () => {
+      isSpeaking = false;
+      btnVoice.classList.remove("speaking-active");
+      btnVoice.innerHTML = "🔊 <span>Asistente de Voz</span>";
+    };
+
+    synth.speak(utterance);
+  }
+
+  function buildPageSummary() {
+    const pageTitle = document.querySelector("h1")?.innerText || "EvacuaPerú";
+    const mainDesc = document.querySelector(".hero-subtitle, main p")?.innerText || "";
+    const headings = Array.from(document.querySelectorAll("main h2, section h2"))
+      .map((h) => h.innerText.trim())
+      .filter(Boolean)
+      .slice(0, 5);
+
+    let summary = `Bienvenido al asistente de voz de EvacuaPerú. Estás en: ${pageTitle}. `;
+    if (mainDesc) summary += `${mainDesc} `;
+    if (headings.length > 0) {
+      summary += `En esta página encontrarás las siguientes secciones: ${headings.join(", ")}. `;
+    }
+    summary += "Toca cualquier título, tarjeta o botón para escucharlo, o vuelve a presionar el botón inferior izquierdo para detener la voz.";
+    return summary;
+  }
+
+  if (btnVoice) {
+    btnVoice.addEventListener("click", () => {
+      if (isSpeaking || synth.speaking) {
+        synth.cancel();
+        isSpeaking = false;
+        btnVoice.classList.remove("speaking-active");
+        btnVoice.innerHTML = "🔊 <span>Asistente de Voz</span>";
       } else {
-        btnContrast.textContent = "👁️ Accesibilidad";
+        speakText(buildPageSummary());
       }
     });
+
+    document.addEventListener("click", (e) => {
+      if (!isSpeaking) return;
+      if (e.target.closest("#btnContrast")) return;
+
+      const readable = e.target.closest("h1, h2, h3, p, li, .function-square, .step-card, .alert-card, button, a");
+      if (readable && readable.innerText.trim().length > 2) {
+        speakText(readable.innerText.trim());
+      }
+    });
+
+    if (speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = getSpanishVoice;
+    }
   }
 
   // 3. CAMBIO DE PESTAÑAS EN DEMO DESDE MENÚ DESPLEGABLE Y CUADRADOS DE FUNCIONES
