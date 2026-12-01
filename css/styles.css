@@ -1490,3 +1490,97 @@ footer.footer-institutional {
     align-items: flex-start;
   }
 }
+/* =========================================================
+   AJUSTES RESPONSIVE Y BOTÓN FLOTANTE DE ACCESIBILIDAD
+   ========================================================= */
+.floating-a11y-btn {
+  position: fixed;
+  bottom: 22px;
+  left: 22px;
+  z-index: 999;
+  background: #061E45;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  border-radius: 999px;
+  padding: 0.65rem 1.15rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 20px rgba(6, 30, 69, 0.28);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.floating-a11y-btn:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+  /* Barra superior limpia: Logo a la izquierda, Menú a la derecha */
+  .nav-container {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 0.75rem 1rem !important;
+    width: 100% !important;
+  }
+
+  /* Destacar el botón hamburguesa */
+  .mobile-menu-btn {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.5rem;
+    background: #061E45 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.6rem 1rem !important;
+    font-weight: 700 !important;
+    font-size: 0.95rem !important;
+    box-shadow: 0 4px 12px rgba(6, 30, 69, 0.2) !important;
+    cursor: pointer;
+  }
+
+  /* Corregir ancho completo en la portada (Hero) y secciones */
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  .hero-section,
+  .hero,
+  .hero-container,
+  .hero-grid,
+  .section-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .hero-content,
+  .hero-visual,
+  .hero-card {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* En celular, accesibilidad se muestra como botón circular compacto */
+  .floating-a11y-btn span {
+    display: none;
+  }
+  .floating-a11y-btn {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    justify-content: center;
+    font-size: 1.25rem;
+    bottom: 18px;
+    left: 18px;
+  }
+}
